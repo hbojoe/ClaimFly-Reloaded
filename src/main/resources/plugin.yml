@@ -3,7 +3,7 @@ api-version: "${claimfly.apiVersion}"
 version: "${project.version}"
 name: "ClaimFly"
 author: "Weaves"
-depend: [GriefPrevention, Vault]
+depend: [GriefPrevention]
 description: Allows flight in GriefPrevention claims!
 commands:
   claimfly:

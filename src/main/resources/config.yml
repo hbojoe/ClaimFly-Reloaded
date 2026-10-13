@@ -7,6 +7,12 @@ check-interval: 5
 #Minimum ticks between attempts to fly when not allowed to.
 flight-toggle-cooldown: 10
 
+#Seconds a player can keep flight after leaving a claim where flight was allowed.
+claim-exit-flight-grace-seconds: 3
+
+#Apply Slow Falling after claim flight is removed, until the player lands.
+slow-falling-on-claim-exit: true
+
 #How you want the player data to be stored. (sqlite or yaml)
 storage: "sqlite"
 
@@ -38,6 +44,9 @@ message:
 
   #Player has turned flight off with /claimfly
   flight-toggle-off: "&cFlight disabled."
+
+  #Shown when a player leaves a claim where they were allowed to fly.
+  claim-exit-flight-grace: "&eFlight will disable in &6%seconds%&e seconds."
 
   #Shown if player spams space to glide where they cannot fly.
   dont-spam-space: "&cDo not spam space to glide. Flight disabled."

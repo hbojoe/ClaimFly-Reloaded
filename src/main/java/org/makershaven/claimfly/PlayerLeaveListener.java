@@ -22,6 +22,7 @@ public class PlayerLeaveListener implements Listener {
     public void onPlayerLeave(PlayerQuitEvent event) {
         Player player = event.getPlayer();
         Aviator aviator = playerTracker.getAviator(player);
+        plugin.clearClaimExitState(player);
 
         if(player.getAllowFlight() && player.isFlying()) {
             aviator.setFlightActive(true);

@@ -6,7 +6,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginDescriptionFile;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 
 import java.util.logging.Level;
 
@@ -14,7 +13,7 @@ public class ClaimFly extends JavaPlugin {
 
     PlayerTracker playerTracker;
     PluginDescriptionFile pdfFile;
-    BukkitTask checkFlyingPlayersTask;
+    CheckFlyingPlayersTask checkFlyingPlayersTask;
     FileConfiguration config;
     DataStore dataStore;
 
@@ -48,6 +47,7 @@ public class ClaimFly extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new FlightToggleListener(this), this);
         getServer().getPluginManager().registerEvents(new PlayerLeaveListener(this), this);
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(this), this);
+        getServer().getPluginManager().registerEvents(new PlayerStateListener(this), this);
 
         // register my commands
         getCommand("ClaimFly").setExecutor(new Commands(this));
@@ -74,7 +74,20 @@ public class ClaimFly extends JavaPlugin {
     }
 
     void startCheckTask(Plugin plugin, long delay, long interval) {
-        this.checkFlyingPlayersTask = new CheckFlyingPlayersTask(this).runTaskTimer(plugin, delay, interval);
+        this.checkFlyingPlayersTask = new CheckFlyingPlayersTask(this);
+        this.checkFlyingPlayersTask.runTaskTimer(plugin, delay, interval);
+    }
+
+    void clearClaimExitState(Player player) {
+        if (checkFlyingPlayersTask != null) {
+            checkFlyingPlayersTask.clearClaimExitState(player);
+        }
+    }
+
+    void clearManagedSlowFallingIfUnneeded(Player player) {
+        if (checkFlyingPlayersTask != null) {
+            checkFlyingPlayersTask.clearManagedSlowFallingIfUnneeded(player);
+        }
     }
 
 }

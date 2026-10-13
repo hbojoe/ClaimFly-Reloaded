@@ -18,9 +18,8 @@ ClaimFly Reloaded lets players fly inside GriefPrevention claims while keeping s
 ## Requirements
 
 - GriefPrevention
-- Vault
 
-Install GriefPrevention and Vault before installing ClaimFly. ClaimFly declares both as required dependencies.
+Install GriefPrevention before installing ClaimFly. ClaimFly declares it as a required dependency.
 
 ### Supported Server Versions
 
@@ -83,11 +82,10 @@ For another player to fly in your claim, give them GriefPrevention access trust 
 ## Server Owner Setup
 
 1. Install GriefPrevention.
-2. Install Vault.
-3. Place the correct ClaimFly jar for your server version in your server's `plugins` folder.
-4. Start or restart the server.
-5. Edit `plugins/ClaimFly/config.yml` if needed.
-6. Grant permissions with your permissions plugin.
+2. Place the correct ClaimFly jar for your server version in your server's `plugins` folder.
+3. Start or restart the server.
+4. Edit `plugins/ClaimFly/config.yml` if needed.
+5. Grant permissions with your permissions plugin.
 
 Basic player permissions:
 

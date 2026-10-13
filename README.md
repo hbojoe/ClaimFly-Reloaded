@@ -26,10 +26,10 @@ Install GriefPrevention and Vault before installing ClaimFly. ClaimFly declares 
 
 | Server version | Java | Use this jar |
 | --- | --- | --- |
-| Paper `1.21.11` | Java `21` or newer | `ClaimFly-<version>-mc-1.21.11.jar` |
-| Paper `26.1`, `26.1.1`, or `26.1.2` | Java `25` or newer | `ClaimFly-<version>-mc-26.1.jar` |
+| Paper `1.19` through `26.3` | Java `17` or newer | `ClaimFly-<version>-mc-1.19-26.3.jar` |
+| Purpur `1.19` through `26.3` | Java `17` or newer | `ClaimFly-<version>-mc-1.19-26.3.jar` |
 
-The `mc-26.1` jar is packaged for the Paper `26.1.x` patch line, including `26.1`, `26.1.1`, and `26.1.2`.
+The `mc-1.19-26.3` jar uses the `1.19` API baseline so one jar can run across supported Paper and Purpur versions.
 
 ## Player Guide
 
@@ -166,7 +166,7 @@ GriefPrevention access trust
 mvn package
 ```
 
-The build creates two server-version jars in:
+The build creates one universal server-version jar in:
 
 ```text
 target/
@@ -175,8 +175,7 @@ target/
 Use:
 
 ```text
-ClaimFly-<version>-mc-1.21.11.jar
-ClaimFly-<version>-mc-26.1.jar
+ClaimFly-<version>-mc-1.19-26.3.jar
 ```
 
 ## License

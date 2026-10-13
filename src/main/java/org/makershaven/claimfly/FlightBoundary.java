@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 class FlightBoundary {
     private final Claims claims;
     private final ClaimFly plugin;
-    private final Particle particle = Particle.DUST;
+    private final Particle particle = getDustParticle();
     private final Particle.DustOptions dustOptions = new Particle.DustOptions(Color.fromRGB(255, 0, 0), 10.0F);
 
     FlightBoundary(ClaimFly plugin){
@@ -43,6 +43,14 @@ class FlightBoundary {
             }
 
 
+        }
+    }
+
+    private Particle getDustParticle() {
+        try {
+            return Particle.valueOf("DUST");
+        } catch (IllegalArgumentException ignored) {
+            return Particle.valueOf("REDSTONE");
         }
     }
 

@@ -11,7 +11,7 @@ class FlightBoundary {
     private final Claims claims;
     private final ClaimFly plugin;
     private final Particle particle = getDustParticle();
-    private final Particle.DustOptions dustOptions = new Particle.DustOptions(Color.fromRGB(255, 0, 0), 10.0F);
+    private final Particle.DustOptions dustOptions = new Particle.DustOptions(Color.fromRGB(255, 0, 0), 1.0F);
 
     FlightBoundary(ClaimFly plugin){
         this.claims = new Claims();

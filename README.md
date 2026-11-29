@@ -78,6 +78,7 @@ For another player to fly in your claim, give them GriefPrevention access trust 
 | `claimfly.commands.boundary.set` | false | Allows changing boundary particle distance |
 | `claimfly.claims.others` | false | Allows flight in other players' claims, but only when the player also has GriefPrevention access trust |
 | `claimfly.claims.admin` | false | Allows flight in GriefPrevention admin claims |
+| `claimfly.bypass` | false | Exempts players from ClaimFly flight management, allowing external flight plugins to manage flight independently. |
 
 ## Server Owner Setup
 

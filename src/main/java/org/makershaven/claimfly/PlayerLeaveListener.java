@@ -24,7 +24,10 @@ public class PlayerLeaveListener implements Listener {
         Aviator aviator = playerTracker.getAviator(player);
         plugin.clearClaimExitState(player);
 
-        if(player.getAllowFlight() && player.isFlying()) {
+        if (!FlightCheck.hasNaturalFlight(player)
+                && !FlightCheck.hasBypass(player)
+                && player.getAllowFlight()
+                && player.isFlying()) {
             aviator.setFlightActive(true);
         }
         else {

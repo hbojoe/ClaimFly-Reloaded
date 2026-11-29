@@ -22,7 +22,7 @@ class FlightCheck {
         retrieveMessages();
     }
     String check(Player player) {
-        if (hasNaturalFlight(player)) {
+        if (hasNaturalFlight(player) || hasBypass(player)) {
             return FLIGHT_ALLOWED;
         }
 
@@ -66,18 +66,23 @@ class FlightCheck {
     }
 
     static void disableManagedFlight(Player player) {
+        if (hasNaturalFlight(player) || hasBypass(player)) {
+            return;
+        }
+
         if (player.isFlying()) {
             player.setFlying(false);
         }
 
-        if (!hasNaturalFlight(player)) {
-            player.setAllowFlight(false);
-        }
+        player.setAllowFlight(false);
     }
 
     static boolean hasNaturalFlight(Player player) {
         return player.getGameMode() == GameMode.CREATIVE || player.getGameMode() == GameMode.SPECTATOR;
     }
 
+    static boolean hasBypass(Player player) {
+        return player.hasPermission("claimfly.bypass");
+    }
 
 }

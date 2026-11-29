@@ -55,13 +55,14 @@ public class CheckFlyingPlayersTask extends BukkitRunnable {
 
         for (Player player : playerTracker.getTrackedPlayersSet()) {
             onlineTrackedPlayerIds.add(player.getUniqueId());
-            updateManagedSlowFalling(player);
 
-            if (FlightCheck.hasNaturalFlight(player)) {
-                claimExitGraceDeadlines.remove(player.getUniqueId());
-                removeManagedSlowFalling(player);
+            if (FlightCheck.hasNaturalFlight(player)
+                    || FlightCheck.hasBypass(player)) {
+                clearClaimExitState(player);
                 continue;
             }
+
+            updateManagedSlowFalling(player);
 
             if (player.getAllowFlight() || player.isFlying()) {
                 checkResult = flightCheck.check(player);

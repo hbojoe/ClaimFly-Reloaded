@@ -123,6 +123,13 @@ public class Commands implements CommandExecutor, TabCompleter {
 
             else if (player.hasPermission("claimfly.command")) {
 
+                if (FlightCheck.hasNaturalFlight(player)
+                        || FlightCheck.hasBypass(player)) {
+                    player.sendMessage(ChatColor.YELLOW
+                            + "Your flight is not managed by ClaimFly.");
+                    return true;
+                }
+
                 if (!player.getAllowFlight()) {
                     String checkResult = flightCheck.check(player);
                     if (!checkResult.equals(flightCheck.getFLIGHT_ALLOWED())) {

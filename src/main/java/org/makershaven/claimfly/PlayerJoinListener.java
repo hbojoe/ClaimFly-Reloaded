@@ -21,6 +21,12 @@ public class PlayerJoinListener implements Listener {
         if (!playerTracker.flyingPlayersContains(player)) {
             playerTracker.addFlyingPlayer(player);
         }
+        if (FlightCheck.hasNaturalFlight(player)
+                || FlightCheck.hasBypass(player)) {
+            playerTracker.getAviator(player).setFlightActive(false);
+            return;
+        }
+
         if (playerTracker.getAviator(player).isFlightActive()) {
             player.setAllowFlight(true);
             player.setFlying(true);

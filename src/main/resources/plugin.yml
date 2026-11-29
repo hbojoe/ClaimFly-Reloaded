@@ -43,3 +43,6 @@ permissions:
     default: false
     children:
       claimfly.command: true
+  claimfly.bypass:
+    description: Exempts players from ClaimFly flight restrictions.
+    default: false
